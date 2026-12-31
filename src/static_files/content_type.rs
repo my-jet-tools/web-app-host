@@ -26,6 +26,9 @@ pub fn detect_content_type(uri_path: &str) -> Option<WebContentType> {
     }
 
     let file_name = uri_path.rsplit('/').next().unwrap_or(uri_path);
+    if file_name == "apple-app-site-association" {
+        return Some(WebContentType::Json);
+    }
     let (_, extension) = file_name.rsplit_once('.')?;
     let extension = extension.to_ascii_lowercase();
 
